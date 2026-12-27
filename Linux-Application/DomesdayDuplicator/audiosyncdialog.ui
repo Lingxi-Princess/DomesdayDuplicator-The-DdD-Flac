@@ -1,0 +1,369 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<ui version="4.0">
+ <class>AudioSyncDialog</class>
+ <widget class="QDialog" name="AudioSyncDialog">
+  <property name="geometry">
+   <rect>
+    <x>0</x>
+    <y>0</y>
+    <width>720</width>
+    <height>610</height>
+   </rect>
+  </property>
+  <property name="minimumSize">
+   <size>
+    <width>660</width>
+    <height>560</height>
+   </size>
+  </property>
+  <property name="windowTitle">
+   <string>Audio synchronization</string>
+  </property>
+  <layout class="QVBoxLayout" name="mainVerticalLayout">
+   <item>
+    <widget class="QCheckBox" name="enabledCheckBox">
+     <property name="text">
+      <string>Capture a synchronized audio track</string>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="enabledHintLabel">
+     <property name="text">
+      <string>When enabled, the selected audio recorder starts and stops automatically with every RF capture.</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="backendGroupBox">
+     <property name="title">
+      <string>Audio recorder backend</string>
+     </property>
+     <layout class="QVBoxLayout" name="backendVerticalLayout">
+      <item>
+       <layout class="QHBoxLayout" name="backendHorizontalLayout">
+        <item>
+         <widget class="QLabel" name="backendLabel">
+          <property name="text">
+           <string>Backend:</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QComboBox" name="backendComboBox">
+          <property name="sizePolicy">
+           <sizepolicy hsizetype="Expanding" vsizetype="Fixed">
+            <horstretch>0</horstretch>
+            <verstretch>0</verstretch>
+           </sizepolicy>
+          </property>
+         </widget>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QStackedWidget" name="backendStackedWidget">
+        <property name="currentIndex">
+         <number>0</number>
+        </property>
+        <widget class="QWidget" name="ffmpegPage">
+         <layout class="QGridLayout" name="ffmpegGridLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="ffmpegPathLabel">
+            <property name="text">
+             <string>FFmpeg executable:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="ffmpegPathLineEdit">
+            <property name="placeholderText">
+             <string>Auto-detect the bundled FFmpeg</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QPushButton" name="ffmpegPathBrowseButton">
+            <property name="text">
+             <string>Browse...</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="ffmpegDeviceLabel">
+            <property name="text">
+             <string>Audio input device:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="ffmpegDeviceComboBox">
+            <property name="editable">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="2">
+           <widget class="QPushButton" name="ffmpegDevicesPushButton">
+            <property name="text">
+             <string>Detect devices</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0" colspan="3">
+           <widget class="QLabel" name="ffmpegHintLabel">
+            <property name="text">
+             <string>FFmpeg captures from the DirectShow (dshow) audio input. Enter the device name exactly as shown by FFmpeg.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+        <widget class="QWidget" name="fmediaPage">
+         <layout class="QGridLayout" name="fmediaGridLayout">
+          <item row="0" column="0">
+           <widget class="QLabel" name="fmediaPathLabel">
+            <property name="text">
+             <string>fmedia executable:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="1">
+           <widget class="QLineEdit" name="fmediaPathLineEdit">
+            <property name="placeholderText">
+             <string>Auto-detect the bundled fmedia</string>
+            </property>
+           </widget>
+          </item>
+          <item row="0" column="2">
+           <widget class="QPushButton" name="fmediaPathBrowseButton">
+            <property name="text">
+             <string>Browse...</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="0">
+           <widget class="QLabel" name="fmediaDeviceLabel">
+            <property name="text">
+             <string>Audio input device:</string>
+            </property>
+           </widget>
+          </item>
+          <item row="1" column="1">
+           <widget class="QComboBox" name="fmediaDeviceComboBox"/>
+          </item>
+          <item row="1" column="2">
+           <widget class="QPushButton" name="fmediaDevicesPushButton">
+            <property name="text">
+             <string>Detect devices</string>
+            </property>
+           </widget>
+          </item>
+          <item row="2" column="0" colspan="3">
+           <widget class="QLabel" name="fmediaHintLabel">
+            <property name="text">
+             <string>fmedia records from its default capture device unless a device number is selected.</string>
+            </property>
+            <property name="wordWrap">
+             <bool>true</bool>
+            </property>
+           </widget>
+          </item>
+         </layout>
+        </widget>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="formatGroupBox">
+     <property name="title">
+      <string>Recording format (FFmpeg and fmedia)</string>
+     </property>
+     <layout class="QGridLayout" name="formatGridLayout">
+      <item row="0" column="0">
+       <widget class="QLabel" name="audioFormatLabel">
+        <property name="text">
+         <string>Audio format:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="0" column="1">
+       <widget class="QComboBox" name="audioFormatComboBox"/>
+      </item>
+      <item row="1" column="0">
+       <widget class="QLabel" name="sampleRateLabel">
+        <property name="text">
+         <string>Sample rate (Hz):</string>
+        </property>
+       </widget>
+      </item>
+      <item row="1" column="1">
+       <widget class="QComboBox" name="sampleRateComboBox">
+        <property name="editable">
+         <bool>true</bool>
+        </property>
+        <property name="insertPolicy">
+         <enum>QComboBox::InsertPolicy::NoInsert</enum>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="0">
+       <widget class="QLabel" name="bitDepthLabel">
+        <property name="text">
+         <string>Bit depth:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="2" column="1">
+       <widget class="QComboBox" name="bitDepthComboBox"/>
+      </item>
+      <item row="3" column="0">
+       <widget class="QLabel" name="channelsLabel">
+        <property name="text">
+         <string>Channels:</string>
+        </property>
+       </widget>
+      </item>
+      <item row="3" column="1">
+       <widget class="QComboBox" name="channelsComboBox"/>
+      </item>
+      <item row="4" column="0" colspan="2">
+       <widget class="QLabel" name="formatHintLabel">
+        <property name="text">
+         <string>FLAC is lossless and smaller; WAV PCM is uncompressed. FFmpeg uses -ar, -ac and either the FLAC encoder or pcm_s16le / pcm_s24le / pcm_s32le. fmedia uses the equivalent --rate, --channels and --format options.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QGroupBox" name="timingGroupBox">
+     <property name="title">
+      <string>Audio start timing</string>
+     </property>
+     <layout class="QVBoxLayout" name="timingVerticalLayout">
+      <item>
+       <layout class="QHBoxLayout" name="offsetHorizontalLayout">
+        <item>
+         <widget class="QLabel" name="offsetLabel">
+          <property name="text">
+           <string>Start offset (seconds):</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QDoubleSpinBox" name="offsetSpinBox">
+          <property name="decimals">
+           <number>3</number>
+          </property>
+          <property name="minimum">
+           <double>-3600.000000000000000</double>
+          </property>
+          <property name="maximum">
+           <double>3600.000000000000000</double>
+          </property>
+          <property name="singleStep">
+           <double>0.100000000000000</double>
+          </property>
+          <property name="suffix">
+           <string> s</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <widget class="QPushButton" name="offsetResetPushButton">
+          <property name="text">
+           <string>Reset to 0</string>
+          </property>
+         </widget>
+        </item>
+        <item>
+         <spacer name="offsetHorizontalSpacer">
+          <property name="orientation">
+           <enum>Qt::Orientation::Horizontal</enum>
+          </property>
+          <property name="sizeHint" stdset="0">
+           <size>
+            <width>40</width>
+            <height>20</height>
+           </size>
+          </property>
+         </spacer>
+        </item>
+       </layout>
+      </item>
+      <item>
+       <widget class="QLabel" name="offsetHintLabel">
+        <property name="text">
+         <string>0 = start the audio recorder with RF capture. Negative = start audio early. Positive = start audio late.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+      <item>
+       <widget class="QLabel" name="offsetSummaryLabel">
+        <property name="text">
+         <string>Audio starts with RF capture.</string>
+        </property>
+        <property name="wordWrap">
+         <bool>true</bool>
+        </property>
+       </widget>
+      </item>
+     </layout>
+    </widget>
+   </item>
+   <item>
+    <widget class="QLabel" name="outputHintLabel">
+     <property name="text">
+      <string>The audio recording is saved beside the RF capture as &lt;capture name&gt;_audio.flac or &lt;capture name&gt;_audio.wav.</string>
+     </property>
+     <property name="wordWrap">
+      <bool>true</bool>
+     </property>
+    </widget>
+   </item>
+   <item>
+    <widget class="QDialogButtonBox" name="buttonBox">
+     <property name="orientation">
+      <enum>Qt::Orientation::Horizontal</enum>
+     </property>
+     <property name="standardButtons">
+      <set>QDialogButtonBox::StandardButton::Cancel|QDialogButtonBox::StandardButton::RestoreDefaults|QDialogButtonBox::StandardButton::Save</set>
+     </property>
+    </widget>
+   </item>
+  </layout>
+ </widget>
+ <tabstops>
+  <tabstop>enabledCheckBox</tabstop>
+  <tabstop>backendComboBox</tabstop>
+  <tabstop>ffmpegPathLineEdit</tabstop>
+  <tabstop>ffmpegPathBrowseButton</tabstop>
+  <tabstop>ffmpegDeviceComboBox</tabstop>
+  <tabstop>ffmpegDevicesPushButton</tabstop>
+  <tabstop>audioFormatComboBox</tabstop>
+  <tabstop>sampleRateComboBox</tabstop>
+  <tabstop>bitDepthComboBox</tabstop>
+  <tabstop>channelsComboBox</tabstop>
+  <tabstop>offsetSpinBox</tabstop>
+  <tabstop>offsetResetPushButton</tabstop>
+  <tabstop>buttonBox</tabstop>
+ </tabstops>
+ <resources/>
+ <connections/>
+</ui>
